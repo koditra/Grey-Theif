@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://dvngtxrurgbj3"]
+
+[ext_resource type="Script" uid="uid://dar26p65iacyy" path="res://scripts/player/player.gd" id="1_f8fyy"]
+[ext_resource type="Script" uid="uid://bwkhbcbtenkj6" path="res://scenes/world/main.gd" id="1_wbupf"]
+[ext_resource type="Texture2D" uid="uid://3u8j3igtdnig" path="res://assets/sprites/sucker.png" id="2_f8fyy"]
+[ext_resource type="Script" uid="uid://f3lfxg2axxp6" path="res://scripts/world/wall.gd" id="3_wbupf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mli2r"]
+size = Vector2(32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8fyy"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Curve" id="Curve_mli2r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9988025, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f8fyy"]
+curve = SubResource("Curve_mli2r")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mli2r"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 15, 0)
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 40.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 10.0
+scale_max = 15.0
+scale_curve = SubResource("CurveTexture_f8fyy")
+color = Color(0.36862746, 0.36862746, 0.36862746, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8fyy"]
+size = Vector2(33.023758, 62.500023)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wkb6"]
+size = Vector2(20, 160)
+
+[node name="Main" type="Node2D" unique_id=437361468]
+script = ExtResource("1_wbupf")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=53847634]
+position = Vector2(200, 200)
+script = ExtResource("1_f8fyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1541456824]
+shape = SubResource("RectangleShape2D_mli2r")
+
+[node name="ColorRect" type="Panel" parent="Player" unique_id=1582612524]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_f8fyy")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=257026391]
+zoom = Vector2(2, 2)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Player" unique_id=1475519708]
+position = Vector2(-200, -200)
+emitting = false
+amount = 20
+lifetime = 0.35000000000000003
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_mli2r")
+
+[node name="Sucker" type="Sprite2D" parent="Player" unique_id=1917699770]
+position = Vector2(0, 1)
+scale = Vector2(0.969, 1)
+texture = ExtResource("2_f8fyy")
+
+[node name="Area2D" type="Area2D" parent="Player/Sucker" unique_id=2136735174]
+position = Vector2(0, -0.5000152)
+collision_layer = 0
+collision_priority = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sucker/Area2D" unique_id=1682464857]
+position = Vector2(0, -0.25)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_f8fyy")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=366328668 groups=["walls"]]
+position = Vector2(400, 200)
+script = ExtResource("3_wbupf")
+
+[node name="ColorRect" type="ColorRect" parent="Wall" unique_id=1089853691]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -80.0
+offset_right = 10.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=395366310]
+shape = SubResource("RectangleShape2D_0wkb6")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Wall" unique_id=432589332]
+position = Vector2(-200, -200)
+emitting = false
+amount = 30
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_mli2r")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1339067184]
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=966386450]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=210094212]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1973114890]
+offset_left = 8.0
+offset_top = 45.0
+offset_right = 56.0
+offset_bottom = 68.0
+text = "Score:"
+
+[node name="HealthLabel" type="Label" parent="UI" unique_id=1604650937]
+offset_left = 421.0
+offset_top = 48.0
+offset_right = 461.0
+offset_bottom = 71.0
+text = "Kills:"
+
+[node name="GameOverLabel" type="Label" parent="UI" unique_id=213330167]
+offset_left = 205.0
+offset_top = 187.0
+offset_right = 305.0
+offset_bottom = 210.0
+text = "Game Over..."
